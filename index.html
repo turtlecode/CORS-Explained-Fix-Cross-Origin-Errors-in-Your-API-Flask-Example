@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Tasks</h1>
+<ul id="tasks"></ul>
+<script>
+    fetch("http://127.0.0.1:5000/tasks")
+    .then(res => res.json())
+    .then(data => {
+        const ul = document.getElementById("tasks");
+        data.forEach(task => {
+        let li = document.createElement("li");
+        li.textContent = task.task;
+        ul.appendChild(li);
+        });
+    })
+    .catch(err => console.error("Error:", err));
+</script>
+</body>
+</html>
